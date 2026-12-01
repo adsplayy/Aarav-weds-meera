@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aman & Jeeya</title>
+<meta name="description" content="You are invited to the Wedding Reception of Aman & Jeeya · 12 December 2026 · Mayank Blue Water Park">
+<meta property="og:title" content="Aman & Jeeya · Wedding Reception">
+<meta property="og:description" content="Saturday, 12 December 2026 · Mayank Blue Water Park">
+<meta name="theme-color" content="#f7f1ea">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Pinyon+Script&family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#f7f1ea; --paper:#fffdfa; --rose:#c25d5d; --rose-d:#a8424a; --coral:#d9573f;
+  --gold:#c9a24b; --gold-l:#e9cf8c; --ink:#5a4545; --muted:#8c7b76; --sage:#9fb5a0;
+  --maroon:#7d1a45; --line:#ecdfd3;
+  --script:'Great Vibes',cursive; --script2:'Pinyon Script',cursive;
+  --caps:'Cinzel',serif; --serif:'Cormorant Garamond',serif; --deva:'Tiro Devanagari Hindi',serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
+body{background:#efe6dc;color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.5;overflow-x:hidden}
+body.locked{overflow:hidden;height:100vh}
+img{display:block;max-width:100%}
+.app{max-width:480px;margin:0 auto;background:linear-gradient(#fdf8f5,#fbf3f1 40%,#fdf8f5);min-height:100vh;position:relative;overflow:hidden;box-shadow:0 0 60px rgba(90,60,50,.12)}
+
+/* ============ ENVELOPE ============ */
+#envelope{position:fixed;inset:0;z-index:100;display:flex;justify-content:center;background:#e9e0d5;cursor:pointer;perspective:1400px}
+#envelope .env{position:relative;width:100%;max-width:480px;height:100%;background:var(--cream);overflow:hidden}
+.emboss{position:absolute;fill:none;stroke:#e2d6c8;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(1px 1px 0 #fff) drop-shadow(-.6px -.6px 0 rgba(170,150,130,.25))}
+.env .pocket{position:absolute;inset:0;pointer-events:none}
+.env .flap{position:absolute;left:-2%;right:-2%;top:0;height:52%;transform-origin:top center;transition:transform 1.1s cubic-bezier(.6,.05,.3,1);z-index:3;filter:drop-shadow(0 6px 10px rgba(120,95,70,.18))}
+.env .flap .tri{width:100%;height:100%;background:linear-gradient(175deg,#fbf7f1,#f1e8dc);clip-path:polygon(0 0,100% 0,50% 100%)}
+.env.open .flap{transform:rotateX(178deg)}
+.tap{position:absolute;left:0;right:0;top:calc(52% - 118px);text-align:center;font-family:var(--script2);font-size:26px;color:#7a6a5e;z-index:5;transition:opacity .4s}
+.seal{position:absolute;left:50%;top:52%;width:118px;height:118px;transform:translate(-50%,-50%);z-index:6;border-radius:50%;transition:transform .7s ease,opacity .6s ease;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.05)}}
+.env.open .seal{animation:none;transform:translate(-50%,-50%) scale(1.5);opacity:0}
+.env.open .tap,.env.open .invite-line{opacity:0}
+.invite-line{position:absolute;left:24px;right:24px;top:calc(52% + 90px);text-align:center;font-family:var(--script2);font-size:24px;line-height:1.45;color:#6d5d52;z-index:5;transition:opacity .4s}
+.burst{position:absolute;left:50%;top:52%;width:20px;height:20px;border-radius:50%;transform:translate(-50%,-50%) scale(0);background:radial-gradient(circle,#fff 0%,rgba(255,250,235,.95) 30%,rgba(255,240,210,0) 70%);z-index:7;pointer-events:none}
+.env.open .burst{animation:burst 1.6s .5s ease-out forwards}
+@keyframes burst{0%{transform:translate(-50%,-50%) scale(0);opacity:1}100%{transform:translate(-50%,-50%) scale(120);opacity:1}}
+.rays{position:absolute;left:50%;top:52%;width:700px;height:700px;transform:translate(-50%,-50%) scale(.2);opacity:0;z-index:6;pointer-events:none;background:repeating-conic-gradient(from 0deg,rgba(255,244,214,.75) 0 4deg,transparent 4deg 18deg);border-radius:50%;-webkit-mask:radial-gradient(circle,#000 0,transparent 65%);mask:radial-gradient(circle,#000 0,transparent 65%)}
+.env.open .rays{animation:rays 1.6s .4s ease-out forwards}
+@keyframes rays{0%{opacity:0;transform:translate(-50%,-50%) scale(.2) rotate(0)}40%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1.6) rotate(40deg)}}
+#envelope.gone{opacity:0;transition:opacity .9s ease;pointer-events:none}
+
+/* ============ COMMON ============ */
+section{position:relative;padding:70px 22px;text-align:center}
+.eyebrow{font-family:var(--caps);font-size:11px;letter-spacing:.32em;color:var(--muted);text-transform:uppercase}
+.title{font-family:var(--script);color:var(--rose);font-size:52px;line-height:1.05;margin:10px 0 6px;font-weight:400}
+.sub{font-style:italic;color:var(--muted);font-size:17px}
+.divider{display:flex;align-items:center;justify-content:center;gap:10px;margin:18px auto;color:var(--gold)}
+.divider:before,.divider:after{content:"";height:1px;width:70px;background:linear-gradient(90deg,transparent,var(--gold))}
+.divider:after{transform:scaleX(-1)}
+.card{background:var(--paper);border-radius:20px;box-shadow:0 10px 30px rgba(150,100,90,.12);border:1px solid #f2e7df}
+.btn{display:inline-block;border:0;cursor:pointer;background:linear-gradient(180deg,#e0664d,var(--coral));color:#fff;font-family:var(--caps);font-size:12px;letter-spacing:.22em;padding:13px 30px;border-radius:30px;text-decoration:none;box-shadow:0 6px 16px rgba(217,87,63,.35)}
+.btn:active{transform:scale(.97)}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity 1s ease,transform 1s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ============ HERO ============ */
+.hero{padding:0;min-height:100vh;display:flex;flex-direction:column}
+.hero-visual{position:relative;flex:1;min-height:58vh;overflow:hidden}
+.hero-visual svg,.hero-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-visual img{opacity:0;transition:opacity 1s;object-position:50% 25%}
+.hero-visual img.ok{opacity:1}
+.hero-visual:after{content:"";position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(transparent,#fdf8f5)}
+.hero-text{position:relative;margin-top:-90px;z-index:2;padding:0 20px 34px}
+.hero-orn{width:190px;margin:0 auto 6px}
+.hero .names{font-family:var(--script);font-size:62px;color:var(--rose);line-height:1.05;margin:8px 0 2px;font-weight:400;text-shadow:0 2px 0 #fff}
+.scroll-cue{margin-top:16px;display:inline-flex;flex-direction:column;align-items:center;gap:4px;font-family:var(--caps);font-size:10px;letter-spacing:.3em;color:var(--muted);border:1px solid var(--line);border-radius:30px;padding:8px 18px;background:#fff8}
+.scroll-cue span{animation:bob 1.6s infinite}
+@keyframes bob{50%{transform:translateY(5px)}}
+
+/* ============ INVITATION ============ */
+.invite{padding:30px 22px 60px}
+.invite .card{padding:38px 22px 40px}
+.om{font-family:var(--deva);font-size:44px;line-height:1;color:var(--gold);width:78px;height:78px;margin:0 auto 6px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--gold-l);box-shadow:inset 0 0 0 5px #fff,inset 0 0 0 6px #f0e0bb}
+.shloka{font-family:var(--deva);font-size:14px;line-height:1.8;color:#8a6d5d;margin:12px 0 18px}
+.small-caps{font-family:var(--caps);font-size:11.5px;letter-spacing:.22em;color:#9b7f73;line-height:2}
+.parents{font-size:19px;color:var(--ink);margin:6px 0 14px;line-height:1.45}
+.person{font-family:var(--script);font-size:50px;color:var(--gold);line-height:1.1;margin-top:10px;font-weight:400;background:linear-gradient(180deg,#d8b25c,#a77c2a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.rel{font-size:16px;color:var(--muted);font-style:italic}
+.with{font-family:var(--script2);font-size:30px;color:var(--rose);margin:12px 0 0}
+
+/* ============ SAVE THE DATE ============ */
+.hearts{display:flex;justify-content:center;gap:12px;margin:26px 0 8px}
+.heart{position:relative;width:96px;height:88px;-webkit-mask:var(--hm) center/100% 100% no-repeat;mask:var(--hm) center/100% 100% no-repeat}
+.heart .under{position:absolute;inset:0;background:linear-gradient(180deg,#fff,#fbeeee);display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:12px}
+.heart .under small{font-family:var(--caps);font-size:9px;letter-spacing:.25em;color:var(--muted)}
+.heart .under b{font-family:var(--serif);font-weight:500;font-size:25px;color:var(--ink);line-height:1.1}
+.heart canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;transition:opacity .6s}
+.heart.done canvas{opacity:0;pointer-events:none}
+.hearts-wrap{filter:drop-shadow(0 6px 10px rgba(194,93,93,.22))}
+.journey{opacity:0;max-height:0;overflow:hidden;transition:opacity 1.2s ease,max-height 1.2s ease}
+.journey.show{opacity:1;max-height:400px}
+.journey .title{font-size:44px;margin-top:22px}
+.countdown{display:flex;justify-content:center;gap:10px;margin-top:20px}
+.countdown div{background:#fff;border:1px solid var(--line);border-radius:12px;width:64px;padding:10px 0 8px;box-shadow:0 4px 12px rgba(150,100,90,.08)}
+.countdown b{display:block;font-size:26px;font-weight:500;line-height:1}
+.countdown small{font-family:var(--caps);font-size:8.5px;letter-spacing:.2em;color:var(--muted)}
+
+/* ============ EVENT ============ */
+.event-card{overflow:hidden;padding:0;margin-top:26px;text-align:center}
+.event-art{position:relative;aspect-ratio:3/4;overflow:hidden}
+.event-art svg{position:absolute;inset:0;width:100%;height:100%}
+.event-overlay{position:absolute;left:0;right:0;top:9%;color:#fbe9c0;padding:0 16px}
+.event-overlay .ev-name{font-family:var(--script);font-size:56px;line-height:1;color:#f6dc9a;text-shadow:0 2px 12px rgba(0,0,0,.35);font-weight:400}
+.datebar{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px;font-family:var(--caps);font-size:12px;letter-spacing:.18em}
+.datebar .d{font-family:var(--serif);font-size:38px;line-height:1;border-left:1px solid #f6dc9a88;border-right:1px solid #f6dc9a88;padding:0 12px;letter-spacing:0}
+.event-overlay .time{font-family:var(--caps);font-size:12px;letter-spacing:.2em;margin-top:8px}
+.event-info{padding:20px 20px 24px;font-size:18px;line-height:1.7}
+.event-info strong{font-weight:600;color:var(--rose-d)}
+.timeline{margin:16px auto 0;max-width:250px;text-align:left;border-left:1px dashed #e2b6ad;padding-left:18px}
+.timeline div{position:relative;padding:4px 0 10px}
+.timeline div:before{content:"";position:absolute;left:-24px;top:10px;width:11px;height:11px;border-radius:50%;background:#fff;border:2px solid var(--coral)}
+.timeline small{display:block;font-family:var(--caps);font-size:10px;letter-spacing:.2em;color:var(--coral)}
+
+/* ============ VENUE ============ */
+.venue-card{overflow:hidden;margin-top:26px}
+.venue-card svg{display:block;width:100%;height:auto}
+.venue-body{padding:22px 20px 28px}
+.venue-name{font-family:var(--script);font-size:42px;color:var(--rose);line-height:1.1;font-weight:400}
+.venue-body p{font-style:italic;color:var(--muted);margin:6px 0 18px}
+
+/* ============ GALLERY ============ */
+.gallery{display:none}
+.gallery.has{display:block}
+.gal-track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:24px 8px 10px;scrollbar-width:none}
+.gal-track::-webkit-scrollbar{display:none}
+.gal-track figure{flex:0 0 82%;scroll-snap-align:center;background:#fff;padding:10px 10px 0;border-radius:18px;box-shadow:0 10px 26px rgba(150,100,90,.15)}
+.gal-track img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px}
+.gal-track figcaption{font-style:italic;font-size:14px;color:var(--muted);padding:10px 0 12px}
+
+/* ============ FORM ============ */
+.form .card{padding:22px 20px;margin-top:18px;text-align:left}
+.form h3{font-family:var(--script2);font-weight:400;font-size:28px;color:var(--rose-d);line-height:1.1}
+.form .hint{font-size:15px;color:var(--muted);font-style:italic;margin-bottom:12px}
+.form label{display:block;font-family:var(--caps);font-size:10px;letter-spacing:.2em;color:var(--muted);margin:10px 0 4px}
+.form input,.form select,.form textarea{width:100%;border:1px solid var(--line);background:#fffaf7;border-radius:10px;padding:11px 12px;font-family:var(--serif);font-size:17px;color:var(--ink);outline:none}
+.form input:focus,.form select:focus,.form textarea:focus{border-color:#e2a99d}
+.guess{display:flex;justify-content:space-around;gap:8px;margin-top:6px}
+.guess button{background:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-family:var(--caps);font-size:10px;letter-spacing:.18em;color:var(--muted)}
+.guess i{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-family:var(--script);font-size:32px;color:var(--rose);border:1px solid var(--line);background:#fff;transition:.25s}
+.guess button.sel i{background:var(--rose);color:#fff;border-color:var(--rose);transform:scale(1.06)}
+.guess-note{text-align:center;font-size:14px;color:var(--muted);margin-top:10px;font-style:italic;min-height:21px}
+.moods{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.moods button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:11px 6px;font-family:var(--serif);font-size:16px;color:var(--ink);cursor:pointer;transition:.2s}
+.moods button.sel{background:#fbe7e4;border-color:#e2a99d;color:var(--rose-d)}
+.send-wrap{text-align:center;margin-top:24px}
+.thanks{display:none;padding:26px 20px;text-align:center;margin-top:18px}
+.thanks.show{display:block}
+.thanks .title{font-size:40px}
+.wa{display:inline-block;margin-top:14px;color:#2f7d55;font-family:var(--caps);font-size:11px;letter-spacing:.2em;text-decoration:none;border:1px solid #bfe0cd;padding:10px 18px;border-radius:24px;background:#f2fbf5}
+
+/* ============ FINALE ============ */
+.finale{background:radial-gradient(circle at 50% 20%,#9a2557,var(--maroon) 55%,#5c0f31);color:#f4dcb2;padding:80px 22px 110px}
+.finale .names{font-family:var(--script);font-size:64px;line-height:1.05;font-weight:400;background:linear-gradient(180deg,#fbe7b5,#d9aa55 60%,#f6d792);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 0 rgba(0,0,0,.25))}
+.finale .divider{color:#f06a6a}
+.finale .divider:before,.finale .divider:after{background:linear-gradient(90deg,transparent,#e9c483)}
+.finale h4{font-family:var(--script);font-weight:400;font-size:40px;color:#f2cf86;margin:28px 0 10px}
+.finale p{font-style:italic;font-size:18px;line-height:1.75;color:#f3dfc6}
+.finale .foot{margin-top:36px;font-family:var(--caps);font-size:10px;letter-spacing:.3em;color:#e9c48399}
+
+/* ============ FX ============ */
+#petals,#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+#confetti{z-index:60}
+#music{position:fixed;z-index:80;bottom:22px;right:max(18px,calc(50% - 240px + 18px));width:46px;height:46px;border-radius:50%;border:0;background:var(--coral);color:#fff;display:none;place-items:center;cursor:pointer;box-shadow:0 6px 16px rgba(217,87,63,.4)}
+#music.show{display:grid}
+#music svg{width:20px;height:20px}
+#music.playing:after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid #d9573f66;animation:ring 1.8s infinite}
+@keyframes ring{from{transform:scale(.9);opacity:1}to{transform:scale(1.35);opacity:0}}
+@media (max-width:360px){.heart{width:84px;height:78px}.title{font-size:44px}.hero .names{font-size:52px}.countdown div{width:58px}}
+</style>
+</head>
+<body class="locked">
+
+<!-- ================= ENVELOPE ================= -->
+<div id="envelope" role="button" aria-label="Tap to open the invitation">
+  <div class="env" id="env">
+    <!-- embossed florals -->
+    <svg class="emboss" style="left:6%;top:4%;width:120px" viewBox="0 0 120 120"><g><circle cx="40" cy="40" r="6"/><path d="M40 34c-6-14 8-20 8-8M46 40c14-6 20 8 8 8M40 46c6 14-8 20-8 8M34 40c-14 6-20-8-8-8"/><path d="M40 46c0 30 10 46 40 64M60 80c10-12 26-10 30-4-10 8-22 8-30 4M52 66c-14-6-24 2-24 8 12 4 20 0 24-8"/></g></svg>
+    <svg class="emboss" style="right:4%;top:2%;width:110px" viewBox="0 0 120 120"><circle cx="70" cy="34" r="5"/><path d="M70 29c-4-12 8-16 6-4M75 34c12-4 16 8 4 6M70 39c4 12-8 16-6 4M65 34c-12 4-16-8-4-6"/><path d="M70 40c-6 26-24 44-52 56M44 76c-4-14 6-24 14-24 0 12-6 20-14 24M30 60c-12-2-16 8-14 14 10 0 14-6 14-14"/><circle cx="100" cy="76" r="4"/><path d="M100 72c-2-9 6-11 4-3M104 76c9-2 11 6 3 4M100 80c2 9-6 11-4 3M96 76c-9 2-11-6-3-4"/></svg>
+    <svg class="emboss" style="left:42%;top:10%;width:70px" viewBox="0 0 80 80"><path d="M10 70C30 50 40 30 44 8M44 30c10-6 22-2 22 6-12 4-20 0-22-6M38 46c-12-4-22 2-22 8 12 2 20-2 22-8"/></svg>
+    <svg class="emboss" style="right:6%;bottom:12%;width:120px" viewBox="0 0 120 120"><circle cx="50" cy="50" r="7"/><path d="M50 43c-7-16 10-22 9-8M57 50c16-7 22 10 8 9M50 57c7 16-10 22-9 8M43 50c-16 7-22-10-8-9"/><path d="M56 56c16 18 30 26 50 30M80 74c4-14 18-16 24-12-6 12-16 14-24 12"/></svg>
+    <svg class="emboss" style="left:4%;bottom:6%;width:100px" viewBox="0 0 120 120"><path d="M20 110C30 80 50 60 80 40M52 64c-14-2-22 8-20 14 12 0 18-6 20-14M66 50c2-14 16-18 22-14-4 12-14 16-22 14"/><circle cx="84" cy="34" r="6"/><path d="M84 28c-5-13 9-17 7-5M90 34c13-5 17 9 5 7M84 40c5 13-9 17-7 5M78 34c-13 5-17-9-5-7"/></svg>
+    <!-- pocket lines -->
+    <svg class="pocket" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 100 L50 58 L100 100" fill="none" stroke="#e4d9cc" stroke-width=".35"/><path d="M0 100 L50 58 L100 100 Z" fill="#f3ebe0" opacity=".5"/></svg>
+    <div class="flap"><div class="tri"></div></div>
+    <div class="tap">Tap To Reveal</div>
+    <div class="rays"></div>
+    <svg class="seal" viewBox="0 0 120 120" aria-hidden="true">
+      <defs>
+        <radialGradient id="wax" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#c3d3c2"/><stop offset=".55" stop-color="#9fb5a0"/><stop offset="1" stop-color="#7a9379"/></radialGradient>
+        <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5e3a9"/><stop offset=".5" stop-color="#c9a24b"/><stop offset="1" stop-color="#9c7326"/></linearGradient>
+      </defs>
+      <path d="M60 3c9 0 12 5 19 7s13 1 18 8 3 11 7 17 9 9 9 17-5 11-6 18-1 13-7 18-10 3-17 7-9 10-18 10-12-5-19-7-13-1-18-8-3-11-7-17S3 70 3 62s5-11 6-18 1-13 7-18 10-3 17-7S51 3 60 3z" fill="url(#wax)"/>
+      <circle cx="60" cy="61" r="40" fill="none" stroke="url(#gold)" stroke-width="3"/>
+      <circle cx="60" cy="61" r="34" fill="none" stroke="url(#gold)" stroke-width="1" stroke-dasharray="2 3"/>
+      <text x="60" y="76" text-anchor="middle" font-family="Great Vibes, cursive" font-size="40" fill="url(#gold)">AJ</text>
+    </svg>
+    <div class="burst"></div>
+    <div class="invite-line">The Pal families cordially invite you to celebrate the reception of Aman &amp; Jeeya</div>
+  </div>
+</div>
+
+<canvas id="petals"></canvas>
+<canvas id="confetti"></canvas>
+<button id="music" aria-label="Toggle music">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z" fill="currentColor"/><path class="wv" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/><path class="mute" d="M16 9l6 6M22 9l-6 6" style="display:none"/></svg>
+</button>
+
+<main class="app">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="top">
+    <div class="hero-visual">
+      <svg viewBox="0 0 400 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="hsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6d6c8"/><stop offset=".6" stop-color="#f3c7c0"/><stop offset="1" stop-color="#fbeee8"/></linearGradient>
+          <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1cdb8"/><stop offset="1" stop-color="#e6b39d"/></linearGradient>
+          <radialGradient id="glow" cx="50%" cy="45%" r="50%"><stop offset="0" stop-color="#fff6e0"/><stop offset="1" stop-color="#fff6e0" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="400" height="560" fill="url(#hsky)"/>
+        <!-- palace wall with arches -->
+        <rect x="0" y="40" width="400" height="520" fill="url(#wall)"/>
+        <g fill="#f7dccd" stroke="#d99d86" stroke-width="2">
+          <path d="M20 560V200q0-60 50-80 50 20 50 80v360z"/>
+          <path d="M280 560V200q0-60 50-80 50 20 50 80v360z"/>
+        </g>
+        <!-- central grand arch -->
+        <path d="M95 560V230q0-120 105-160 105 40 105 160v330z" fill="#b5524f"/>
+        <path d="M110 560V236q0-104 90-142 90 38 90 142v324z" fill="#fbe4d6"/>
+        <ellipse cx="200" cy="260" rx="140" ry="160" fill="url(#glow)"/>
+        <!-- jaali pattern -->
+        <g stroke="#e8b9a4" stroke-width="1" fill="none" opacity=".8">
+          <path d="M130 300h140M130 340h140M130 380h140M130 420h140M130 460h140M130 500h140"/>
+          <path d="M150 260v300M180 240v320M200 230v330M220 240v320M250 260v300"/>
+        </g>
+        <!-- toran / marigold garland -->
+        <g>
+          <path d="M60 70q140 70 280 0" fill="none" stroke="#e48a2b" stroke-width="9" stroke-linecap="round" stroke-dasharray="1 10"/>
+          <path d="M60 78q140 70 280 0" fill="none" stroke="#f2b330" stroke-width="9" stroke-linecap="round" stroke-dasharray="1 10" stroke-dashoffset="5"/>
+          <g stroke="#e48a2b" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 9">
+            <path d="M90 92v70"/><path d="M130 106v90"/><path d="M170 113v100"/><path d="M230 113v100"/><path d="M270 106v90"/><path d="M310 92v70"/>
+          </g>
+          <g fill="#c94a4a"><circle cx="90" cy="166" r="5"/><circle cx="130" cy="200" r="5"/><circle cx="170" cy="217" r="5"/><circle cx="230" cy="217" r="5"/><circle cx="270" cy="200" r="5"/><circle cx="310" cy="166" r="5"/></g>
+        </g>
+        <!-- big monogram inside arch -->
+        <text x="200" y="375" text-anchor="middle" font-family="Great Vibes, cursive" font-size="110" fill="#c25d5d" opacity=".9">A</text>
+        <text x="200" y="375" text-anchor="middle" font-family="Great Vibes, cursive" font-size="40" fill="#c9a24b" dx="0" dy="-38">&amp;</text>
+        <text x="200" y="455" text-anchor="middle" font-family="Great Vibes, cursive" font-size="110" fill="#c25d5d" opacity=".9">J</text>
+        <!-- floor -->
+        <rect x="0" y="500" width="400" height="60" fill="#f6e3d8"/>
+      </svg>
+      <!-- put a couple photo at assets/couple.jpg and it will appear here -->
+      <img id="heroPhoto" alt="Aman and Jeeya">
+    </div>
+    <div class="hero-text">
+      <svg class="hero-orn" viewBox="0 0 200 70" aria-hidden="true" fill="none" stroke="#b1323f" stroke-width="2.2" stroke-linecap="round">
+        <path d="M100 8c-10 10-10 24 0 34 10-10 10-24 0-34z" fill="#b1323f"/>
+        <path d="M100 42c-14 8-30 6-36-6-6-12 6-22 16-16 8 6 2 16-6 12"/>
+        <path d="M100 42c14 8 30 6 36-6 6-12-6-22-16-16-8 6-2 16 6 12"/>
+        <path d="M64 36c-12 14-34 18-50 8M136 36c12 14 34 18 50 8"/>
+        <path d="M30 48c-8 6-16 6-22 2M170 48c8 6 16 6 22 2"/>
+        <circle cx="100" cy="56" r="3" fill="#c9a24b" stroke="none"/>
+        <path d="M80 58c6 6 34 6 40 0" stroke="#c9a24b"/>
+      </svg>
+      <div class="eyebrow">You are invited to the reception of</div>
+      <h1 class="names">Aman &amp; Jeeya</h1>
+      <div class="divider">&#10086;</div>
+      <a class="scroll-cue" href="#invite">SCROLL <span>&darr;</span></a>
+    </div>
+  </section>
+
+  <!-- ================= INVITATION ================= -->
+  <section class="invite" id="invite">
+    <div class="card reveal">
+      <div class="om">ॐ</div>
+      <div class="small-caps" style="color:var(--gold)">॥ श्री गणेशाय नमः ॥</div>
+      <p class="shloka">वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।<br>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥</p>
+      <div class="small-caps">With the divine blessings of<br>Lord Ganesha &amp; our elders</div>
+      <p class="parents">Smt. Mamta Pal &amp; Shree Ram Milan Pal</p>
+      <div class="small-caps">request the pleasure of your gracious<br>presence &amp; blessings at the wedding<br>reception of their beloved son</div>
+      <h2 class="person">Aman</h2>
+      <p class="rel">S/O Smt. Mamta Pal &amp; Shree Ram Milan Pal</p>
+      <p class="with">with</p>
+      <h2 class="person">Jeeya</h2>
+      <p class="rel">D/O Smt. Tara Pal &amp; Shree Pitambar Pal</p>
+    </div>
+  </section>
+
+  <!-- ================= SAVE THE DATE ================= -->
+  <section id="date" style="padding-top:30px">
+    <div class="reveal">
+      <div class="eyebrow">Save the date</div>
+      <h2 class="title">Reveal Our<br>Big Day</h2>
+      <p class="sub">Scratch the hearts to reveal</p>
+    </div>
+    <div class="hearts-wrap reveal">
+      <div class="hearts">
+        <div class="heart"><div class="under"><small>DAY</small><b>12</b></div><canvas></canvas></div>
+        <div class="heart"><div class="under"><small>MONTH</small><b>December</b></div><canvas></canvas></div>
+        <div class="heart"><div class="under"><small>YEAR</small><b>2026</b></div><canvas></canvas></div>
+      </div>
+    </div>
+    <div class="journey" id="journey">
+      <h3 class="title">The start of a beautiful journey...</h3>
+      <div class="countdown" id="countdown">
+        <div><b id="cd-d">00</b><small>DAYS</small></div>
+        <div><b id="cd-h">00</b><small>HRS</small></div>
+        <div><b id="cd-m">00</b><small>MINS</small></div>
+        <div><b id="cd-s">00</b><small>SECS</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= EVENT ================= -->
+  <section id="event" style="padding-top:30px">
+    <div class="reveal">
+      <div class="eyebrow">The celebration unfolds</div>
+      <h2 class="title">An Evening<br>of Love</h2>
+      <div class="divider">&#10086;</div>
+      <div class="eyebrow" style="color:var(--rose)">12th December 2026</div>
+    </div>
+    <div class="card event-card reveal">
+      <div class="event-art">
+        <svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#141a46"/><stop offset=".6" stop-color="#2b3a86"/><stop offset="1" stop-color="#4a3d7a"/></linearGradient>
+            <radialGradient id="lamp" r=".5"><stop offset="0" stop-color="#fff3c4"/><stop offset=".4" stop-color="#ffd66b" stop-opacity=".9"/><stop offset="1" stop-color="#ffd66b" stop-opacity="0"/></radialGradient>
+            <linearGradient id="stageg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7e2a6"/><stop offset="1" stop-color="#c99a3d"/></linearGradient>
+            <linearGradient id="drape" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9e1f3d"/><stop offset=".5" stop-color="#d0405b"/><stop offset="1" stop-color="#9e1f3d"/></linearGradient>
+          </defs>
+          <rect width="300" height="400" fill="url(#night)"/>
+          <g fill="#fff"><circle cx="30" cy="30" r="1"/><circle cx="80" cy="18" r="1.4"/><circle cx="140" cy="40" r=".9"/><circle cx="200" cy="14" r="1.2"/><circle cx="260" cy="36" r="1"/><circle cx="280" cy="80" r="1.3"/><circle cx="20" cy="90" r="1.1"/><circle cx="110" cy="70" r=".8"/><circle cx="230" cy="60" r=".8"/></g>
+          <circle cx="250" cy="120" r="20" fill="#fdf3d0" opacity=".9"/><circle cx="242" cy="114" r="20" fill="#25317a" opacity=".55"/>
+          <!-- fairy light strings -->
+          <g fill="none" stroke="#f6dc9a" stroke-width=".7" opacity=".7"><path d="M0 150q75 40 150 0t150 0"/><path d="M0 175q75 45 150 0t150 0"/></g>
+          <g id="bulbs"></g>
+          <!-- stage arch -->
+          <path d="M55 400V250q0-70 95-95 95 25 95 95v150z" fill="url(#stageg)" opacity=".95"/>
+          <path d="M70 400V256q0-58 80-80 80 22 80 80v144z" fill="#fff4dc"/>
+          <path d="M70 256q0-58 80-80 80 22 80 80v20q-40-30-80-30t-80 30z" fill="url(#drape)"/>
+          <ellipse cx="150" cy="300" rx="80" ry="70" fill="url(#lamp)" opacity=".7"/>
+          <!-- flower walls -->
+          <g fill="#f08aa0"><circle cx="78" cy="270" r="6"/><circle cx="222" cy="270" r="6"/><circle cx="74" cy="300" r="5"/><circle cx="226" cy="300" r="5"/><circle cx="80" cy="330" r="6"/><circle cx="220" cy="330" r="6"/></g>
+          <g fill="#fff"><circle cx="86" cy="284" r="4"/><circle cx="214" cy="284" r="4"/><circle cx="84" cy="316" r="4"/><circle cx="216" cy="316" r="4"/></g>
+          <!-- couple sofa -->
+          <path d="M110 352q40-20 80 0v24h-80z" fill="#d6b16a"/>
+          <rect x="104" y="370" width="92" height="12" rx="4" fill="#b8913f"/>
+          <!-- floor -->
+          <rect y="380" width="300" height="20" fill="#2a1f50"/>
+          <g fill="url(#lamp)"><circle cx="30" cy="370" r="16"/><circle cx="270" cy="370" r="16"/></g>
+        </svg>
+        <div class="event-overlay">
+          <div class="ev-name">Reception</div>
+          <div class="datebar"><span>SATURDAY</span><span class="d">12</span><span>DEC 2026</span></div>
+          <div class="time">7:00 PM ONWARDS</div>
+        </div>
+      </div>
+      <div class="event-info">
+        <div><strong>Venue:</strong> Mayank Blue Water Park</div>
+        <div><strong>Dress Code:</strong> Indian Festive</div>
+        <div class="timeline">
+          <div><small>7:00 PM</small>Welcome &amp; Greetings</div>
+          <div><small>8:00 PM</small>Couple Entry</div>
+          <div><small>8:30 PM</small>Dinner &amp; Celebrations</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= VENUE ================= -->
+  <section id="venue" style="padding-top:30px">
+    <div class="reveal">
+      <div class="eyebrow">Where love awaits</div>
+      <h2 class="title">Our Cherished<br>Venue</h2>
+      <div class="divider">&#10086;</div>
+    </div>
+    <div class="card venue-card reveal">
+      <svg viewBox="0 0 400 230" aria-hidden="true">
+        <defs>
+          <linearGradient id="vsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd3f0"/><stop offset="1" stop-color="#e9f6fb"/></linearGradient>
+          <linearGradient id="pool" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fc3e8"/><stop offset="1" stop-color="#1f8fc4"/></linearGradient>
+        </defs>
+        <rect width="400" height="230" fill="url(#vsky)"/>
+        <circle cx="330" cy="50" r="22" fill="#ffe08a"/>
+        <g fill="#fff" opacity=".9"><ellipse cx="80" cy="40" rx="30" ry="9"/><ellipse cx="100" cy="34" rx="18" ry="9"/><ellipse cx="240" cy="30" rx="24" ry="7"/></g>
+        <path d="M0 130q60-50 120-20t130-10 150 10v40H0z" fill="#8fc48f"/>
+        <path d="M0 140q80-30 160-5t150-10 90 0v30H0z" fill="#6fae74"/>
+        <!-- water slides -->
+        <rect x="250" y="70" width="10" height="90" fill="#c9b08a"/><rect x="236" y="66" width="38" height="8" rx="3" fill="#e05a5a"/>
+        <path d="M262 74c50 10 40 40 10 50s-30 30 10 46" fill="none" stroke="#f2b330" stroke-width="9" stroke-linecap="round"/>
+        <path d="M240 74c-40 20-20 50-50 70s-10 26 0 30" fill="none" stroke="#e05a5a" stroke-width="9" stroke-linecap="round"/>
+        <!-- pool -->
+        <path d="M0 165h400v65H0z" fill="url(#pool)"/>
+        <g fill="none" stroke="#bfeefc" stroke-width="2" stroke-linecap="round" opacity=".85"><path d="M20 180q10-6 20 0t20 0"/><path d="M110 195q10-6 20 0t20 0"/><path d="M220 185q10-6 20 0t20 0"/><path d="M310 205q10-6 20 0t20 0"/><path d="M60 215q10-6 20 0t20 0"/></g>
+        <rect x="0" y="158" width="400" height="8" fill="#f3e6cf"/>
+        <!-- palms -->
+        <g><path d="M48 160q-4-50 6-90" stroke="#8a6a44" stroke-width="5" fill="none"/>
+          <g fill="#3f9a57"><path d="M54 70q-30-8-46 8 22-4 46-8z"/><path d="M54 70q30-10 48 6-24-4-48-6z"/><path d="M54 70q-14-24-36-26 18 10 36 26z"/><path d="M54 70q16-22 38-22-20 8-38 22z"/></g></g>
+        <g><path d="M372 160q4-44-4-80" stroke="#8a6a44" stroke-width="5" fill="none"/>
+          <g fill="#3f9a57"><path d="M368 80q-30-8-46 8 22-4 46-8z"/><path d="M368 80q30-10 40 6-20-4-40-6z"/><path d="M368 80q-14-24-36-26 18 10 36 26z"/><path d="M368 80q16-22 30-22-14 8-30 22z"/></g></g>
+        <!-- sign -->
+        <rect x="128" y="96" width="104" height="34" rx="6" fill="#1f6fa3" stroke="#f6dc9a" stroke-width="2"/>
+        <text x="180" y="111" text-anchor="middle" font-family="Cinzel, serif" font-size="10" fill="#fff" letter-spacing="1">MAYANK</text>
+        <text x="180" y="124" text-anchor="middle" font-family="Cinzel, serif" font-size="8" fill="#f6dc9a" letter-spacing="1">BLUE WATER PARK</text>
+        <rect x="140" y="130" width="4" height="30" fill="#8a6a44"/><rect x="216" y="130" width="4" height="30" fill="#8a6a44"/>
+      </svg>
+      <div class="venue-body">
+        <h3 class="venue-name">Mayank Blue<br>Water Park</h3>
+        <p>Saturday, 12 December 2026</p>
+        <a class="btn" href="https://maps.app.goo.gl/smxzyRCgtJ9Aw2u16" target="_blank" rel="noopener">GET DIRECTIONS</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= GALLERY (shows only if photos exist in assets/gallery/) ================= -->
+  <section class="gallery" id="gallery" style="padding-top:30px">
+    <div class="reveal in">
+      <div class="eyebrow">A glimpse of us</div>
+      <h2 class="title">Our Beautiful<br>Moments</h2>
+      <div class="divider">&#10086;</div>
+    </div>
+    <div class="gal-track" id="galTrack"></div>
+  </section>
+
+  <!-- ================= GUEST FORM ================= -->
+  <section class="form" id="rsvp" style="padding-top:30px">
+    <div class="reveal">
+      <div class="eyebrow">Join the celebration</div>
+      <h2 class="title">Celebrate<br>With Us</h2>
+      <div class="divider">&#10086;</div>
+    </div>
+    <form id="guestForm" autocomplete="on">
+      <div class="card reveal">
+        <h3>1. Guest Details</h3>
+        <p class="hint">Let us know you're coming</p>
+        <label for="gName">YOUR NAME</label>
+        <input id="gName" name="name" placeholder="Your full name" required>
+        <label for="gCount">NUMBER OF GUESTS</label>
+        <select id="gCount" name="count"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5+</option></select>
+      </div>
+      <div class="card reveal">
+        <h3>2. Make a Guess</h3>
+        <p class="hint">Who will hit the dance floor first?</p>
+        <div class="guess" id="guess">
+          <button type="button" data-v="Aman"><i>A</i>AMAN</button>
+          <button type="button" data-v="Jeeya"><i>J</i>JEEYA</button>
+          <button type="button" data-v="Both"><i>&amp;</i>BOTH</button>
+        </div>
+        <div class="guess-note" id="guessNote">Reveal after the reception 😉</div>
+      </div>
+      <div class="card reveal">
+        <h3>3. Your Reception Mood</h3>
+        <p class="hint">I'm coming for...</p>
+        <div class="moods" id="moods">
+          <button type="button">The Food 🍲</button>
+          <button type="button">Dance Floor 💃</button>
+          <button type="button">The Love ❤️</button>
+          <button type="button">All of it ✨</button>
+        </div>
+      </div>
+      <div class="card reveal">
+        <h3>4. Words for Forever</h3>
+        <p class="hint">Advice or wishes for the married life</p>
+        <textarea id="gWish" name="wish" rows="3" placeholder="One piece of advice..."></textarea>
+      </div>
+      <div class="send-wrap"><button class="btn" type="submit">SEND LOVE</button></div>
+    </form>
+    <div class="card thanks" id="thanks">
+      <div class="eyebrow">Thank you</div>
+      <h3 class="title" id="thanksName">See you there!</h3>
+      <p class="sub">Your love has been received. We can't wait to celebrate with you.</p>
+      <a class="wa" id="waLink" target="_blank" rel="noopener">SHARE ON WHATSAPP</a>
+    </div>
+  </section>
+
+  <!-- ================= FINALE ================= -->
+  <section class="finale">
+    <div class="reveal">
+      <h2 class="names">Aman &amp;<br>Jeeya</h2>
+      <div class="divider">&#10084;</div>
+      <h4>With Best Compliments</h4>
+      <p>Smt. Mamta Pal &amp; Shree Ram Milan Pal</p>
+      <p>Smt. Tara Pal &amp; Shree Pitambar Pal</p>
+      <h4>Heartfelt Wishes From</h4>
+      <p>The entire Pal Family,<br>relatives &amp; friends</p>
+      <div class="foot">12 · 12 · 2026 &nbsp;·&nbsp; MAYANK BLUE WATER PARK</div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function(){
+  'use strict';
+  var EVENT_DATE = new Date('2026-12-12T19:00:00+05:30');
+  var reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- heart mask ---------- */
+  var heartSvg = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 90'%3E%3Cpath d='M50 88C20 65 0 48 0 26 0 11 12 0 27 0c10 0 18 6 23 14C55 6 63 0 73 0c15 0 27 11 27 26 0 22-20 39-50 62z'/%3E%3C/svg%3E\")";
+  document.documentElement.style.setProperty('--hm', heartSvg);
+
+  /* ---------- fairy bulbs in event art ---------- */
+  var bulbs = document.getElementById('bulbs');
+  if (bulbs){
+    var ns='http://www.w3.org/2000/svg', html='';
+    for (var r=0;r<2;r++){
+      for (var i=0;i<=20;i++){
+        var x=i*15, base=150+r*25, amp=r?45:40;
+        var t=(x%150)/150; var y=base + amp*2*t*(1-t)*(x<150?1:1) ;
+        html+='<circle cx="'+x+'" cy="'+y.toFixed(1)+'" r="2.4" fill="#ffe7a0"><animate attributeName="opacity" values="1;.35;1" dur="'+(1.4+((i*7+r*3)%10)/8)+'s" repeatCount="indefinite"/></circle>';
+      }
+    }
+    bulbs.innerHTML=html;
+  }
+
+  /* ---------- hero photo (optional) ---------- */
+  var hp=document.getElementById('heroPhoto');
+  hp.onload=function(){hp.classList.add('ok')};
+  hp.onerror=function(){hp.remove()};
+  hp.src='assets/couple.webp';
+
+  /* ---------- gallery (optional: assets/gallery/1.jpg ... 12.jpg) ---------- */
+  var track=document.getElementById('galTrack'), gal=document.getElementById('gallery');
+  var captions=['A moment captured in time, forever in our hearts'];
+  for (var g=1; g<=12; g++){
+    (function(n){
+      var im=new Image();
+      im.onload=function(){
+        var f=document.createElement('figure'); f.style.order=n;
+        im.alt='Aman & Jeeya moment '+n; im.loading='lazy';
+        f.appendChild(im);
+        var c=document.createElement('figcaption'); c.textContent=captions[0]; f.appendChild(c);
+        track.appendChild(f); gal.classList.add('has');
+      };
+      im.src='assets/gallery/'+n+'.webp';
+    })(g);
+  }
+
+  /* ---------- music ---------- */
+  var musicBtn=document.getElementById('music'), playing=false, useFile=true;
+  var audio=new Audio(); audio.loop=true; audio.preload='auto';
+  audio.addEventListener('error',function(){useFile=false});
+  audio.src='assets/music.mp3';
+  var actx=null, synthTimer=null, step=0, master=null;
+  function mtof(m){return 440*Math.pow(2,(m-69)/12)}
+  function note(m,t,dur,vol,type){
+    var o=actx.createOscillator(), g=actx.createGain();
+    o.type=type||'sine'; o.frequency.value=mtof(m);
+    g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol,t+0.02); g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+    o.connect(g); g.connect(master); o.start(t); o.stop(t+dur+0.05);
+  }
+  var chords=[[62,66,69,74],[59,62,66,71],[55,59,62,67],[57,61,64,69]];
+  var pat=[0,1,2,3,2,1,2,3];
+  var melody=[78,76,74,76, 74,71,73,74, 71,74,76,79, 78,76,73,76];
+  function tick(){
+    var now=actx.currentTime, ci=Math.floor(step/8)%4, ch=chords[ci], s=step%8;
+    note(ch[pat[s]]+12, now, 1.6, 0.05, 'triangle');
+    if(s===0){ note(ch[0]-12, now, 3.2, 0.07, 'sine'); }
+    if(s%2===0){ var mi=(Math.floor(step/2))%16; if(mi%4!==3) note(melody[mi], now+0.01, 1.2, 0.035, 'sine'); }
+    step++;
+  }
+  function startSynth(){
+    try{
+      if(!actx){ actx=new (window.AudioContext||window.webkitAudioContext)(); master=actx.createGain(); master.gain.value=.8; master.connect(actx.destination); }
+      actx.resume(); if(!synthTimer) synthTimer=setInterval(tick,300);
+      playing=true; updBtn();
+    }catch(e){}
+  }
+  function stopAll(){ audio.pause(); if(synthTimer){clearInterval(synthTimer);synthTimer=null} if(actx) actx.suspend(); playing=false; updBtn(); }
+  function startMusic(){
+    if(useFile){
+      var p=audio.play();
+      if(p&&p.then){ p.then(function(){playing=true;updBtn()}).catch(function(){useFile=false;startSynth()}); }
+      else {playing=true;updBtn()}
+    } else startSynth();
+  }
+  function updBtn(){
+    musicBtn.classList.toggle('playing',playing);
+    musicBtn.querySelector('.wv').style.display=playing?'':'none';
+    musicBtn.querySelector('.mute').style.display=playing?'none':'';
+  }
+  musicBtn.addEventListener('click',function(){ playing?stopAll():startMusic(); });
+  document.addEventListener('visibilitychange',function(){ if(document.hidden && playing){ stopAll(); musicBtn.dataset.resume='1'; } });
+
+  /* ---------- envelope ---------- */
+  var envWrap=document.getElementById('envelope'), env=document.getElementById('env'), opened=false;
+  function openEnvelope(){
+    if(opened) return; opened=true;
+    startMusic();
+    env.classList.add('open');
+    setTimeout(function(){
+      envWrap.classList.add('gone');
+      document.body.classList.remove('locked');
+      musicBtn.classList.add('show');
+      startPetals();
+      window.scrollTo(0,0);
+    },1900);
+    setTimeout(function(){ envWrap.remove(); },2900);
+  }
+  envWrap.addEventListener('click',openEnvelope);
+  envWrap.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' ') openEnvelope(); });
+  envWrap.tabIndex=0;
+
+  /* ---------- scroll reveal ---------- */
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }); },{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+  /* ---------- falling petals ---------- */
+  var pc=document.getElementById('petals'), px=pc.getContext('2d'), petals=[], dpr=Math.min(window.devicePixelRatio||1,2), W=0,H=0;
+  function size(){ W=innerWidth; H=innerHeight; [pc,cc].forEach(function(c){c.width=W*dpr;c.height=H*dpr}); px.setTransform(dpr,0,0,dpr,0,0); cx.setTransform(dpr,0,0,dpr,0,0); }
+  var cc=document.getElementById('confetti'), cx=cc.getContext('2d');
+  addEventListener('resize',size); size();
+  var petalCols=['#f4b6b6','#eea0a8','#f7cfc4','#e9c27a','#f2a9a0'];
+  function newPetal(top){ return {x:Math.random()*W, y:top?-20:Math.random()*H, s:5+Math.random()*6, vy:.35+Math.random()*.7, vx:-.2+Math.random()*.4, a:Math.random()*6.28, va:-.02+Math.random()*.04, sw:Math.random()*6.28, c:petalCols[(Math.random()*petalCols.length)|0]}; }
+  function startPetals(){
+    if(reduceMotion) return;
+    var n=W<500?18:26; for(var i=0;i<n;i++) petals.push(newPetal(false));
+    (function loop(){
+      px.clearRect(0,0,W,H);
+      for(var i=0;i<petals.length;i++){
+        var p=petals[i]; p.sw+=.02; p.y+=p.vy; p.x+=p.vx+Math.sin(p.sw)*.4; p.a+=p.va;
+        if(p.y>H+20) petals[i]=newPetal(true);
+        px.save(); px.translate(p.x,p.y); px.rotate(p.a); px.globalAlpha=.75; px.fillStyle=p.c;
+        px.beginPath(); px.ellipse(0,0,p.s,p.s*.55,0,0,6.283); px.fill(); px.restore();
+      }
+      requestAnimationFrame(loop);
+    })();
+  }
+
+  /* ---------- confetti ---------- */
+  function confetti(){
+    var parts=[], cols=['#c9a24b','#e9cf8c','#c25d5d','#f2a9a0','#7d1a45','#f7d3c8'];
+    for(var i=0;i<170;i++) parts.push({x:W/2+(Math.random()-.5)*W*.6, y:H*.45+(Math.random()-.5)*60, vx:(Math.random()-.5)*9, vy:-4-Math.random()*9, w:3+Math.random()*5, h:5+Math.random()*7, a:Math.random()*6, va:(Math.random()-.5)*.3, c:cols[(Math.random()*cols.length)|0]});
+    var t0=performance.now();
+    (function loop(t){
+      var el=t-t0; cx.clearRect(0,0,W,H);
+      parts.forEach(function(p){ p.vy+=.18; p.vx*=.985; p.x+=p.vx; p.y+=p.vy; p.a+=p.va;
+        cx.save(); cx.translate(p.x,p.y); cx.rotate(p.a); cx.globalAlpha=Math.max(0,1-el/4200); cx.fillStyle=p.c; cx.fillRect(-p.w/2,-p.h/2,p.w,p.h); cx.restore(); });
+      if(el<4300) requestAnimationFrame(loop); else cx.clearRect(0,0,W,H);
+    })(t0);
+  }
+
+  /* ---------- scratch hearts ---------- */
+  var hearts=[].slice.call(document.querySelectorAll('.heart')), revealedCount=0;
+  hearts.forEach(function(h){
+    var c=h.querySelector('canvas'), ctx=c.getContext('2d'), drawing=false, moves=0, done=false;
+    function paint(){
+      var w=h.offsetWidth, hh=h.offsetHeight, d=Math.min(window.devicePixelRatio||1,2);
+      c.width=w*d; c.height=hh*d; ctx.setTransform(d,0,0,d,0,0);
+      var gr=ctx.createLinearGradient(0,0,0,hh); gr.addColorStop(0,'#e36a5c'); gr.addColorStop(1,'#c84a45');
+      ctx.fillStyle=gr; ctx.fillRect(0,0,w,hh);
+      ctx.fillStyle='rgba(255,255,255,.9)'; ctx.font='600 10px Cinzel, serif'; ctx.textAlign='center'; ctx.letterSpacing='2px';
+      ctx.fillText('SCRATCH',w/2,hh*.47);
+    }
+    paint();
+    function pos(e){ var r=c.getBoundingClientRect(); return {x:e.clientX-r.left,y:e.clientY-r.top}; }
+    function scratch(e){
+      var p=pos(e); ctx.globalCompositeOperation='destination-out';
+      ctx.beginPath(); ctx.arc(p.x,p.y,15,0,6.283); ctx.fill();
+      if(++moves%6===0) check();
+    }
+    function check(){
+      if(done) return;
+      var d=ctx.getImageData(0,0,c.width,c.height).data, clear=0, tot=0;
+      for(var i=3;i<d.length;i+=64){ tot++; if(d[i]===0) clear++; }
+      if(clear/tot>0.42) finish();
+    }
+    function finish(){
+      if(done) return; done=true; h.classList.add('done'); revealedCount++;
+      if(navigator.vibrate) try{navigator.vibrate(20)}catch(e){}
+      if(revealedCount===hearts.length) setTimeout(function(){ confetti(); document.getElementById('journey').classList.add('show'); },350);
+    }
+    c.addEventListener('pointerdown',function(e){ drawing=true; c.setPointerCapture(e.pointerId); scratch(e); e.preventDefault(); });
+    c.addEventListener('pointermove',function(e){ if(drawing) scratch(e); });
+    ['pointerup','pointercancel','pointerleave'].forEach(function(ev){ c.addEventListener(ev,function(){ if(drawing){drawing=false; check();} }); });
+    document.fonts && document.fonts.ready.then(function(){ if(!done && moves===0) paint(); });
+  });
+
+  /* ---------- countdown ---------- */
+  function pad(n){return (n<10?'0':'')+n}
+  function cd(){
+    var diff=Math.max(0,EVENT_DATE-new Date()), s=Math.floor(diff/1000);
+    document.getElementById('cd-d').textContent=pad(Math.floor(s/86400));
+    document.getElementById('cd-h').textContent=pad(Math.floor(s%86400/3600));
+    document.getElementById('cd-m').textContent=pad(Math.floor(s%3600/60));
+    document.getElementById('cd-s').textContent=pad(s%60);
+  }
+  cd(); setInterval(cd,1000);
+
+  /* ---------- form ---------- */
+  var guessVal='', moodVals=[];
+  document.querySelectorAll('#guess button').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('#guess button').forEach(function(x){x.classList.remove('sel')});
+      b.classList.add('sel'); guessVal=b.dataset.v;
+      document.getElementById('guessNote').textContent='Your guess: '+guessVal+' · Reveal after the reception 😉';
+    });
+  });
+  document.querySelectorAll('#moods button').forEach(function(b){
+    b.addEventListener('click',function(){
+      b.classList.toggle('sel');
+      moodVals=[].slice.call(document.querySelectorAll('#moods button.sel')).map(function(x){return x.textContent});
+    });
+  });
+  document.getElementById('guestForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=document.getElementById('gName').value.trim();
+    if(!name){ document.getElementById('gName').focus(); return; }
+    var data={name:name,count:document.getElementById('gCount').value,guess:guessVal,mood:moodVals,wish:document.getElementById('gWish').value.trim(),at:new Date().toISOString()};
+    try{ localStorage.setItem('aj-rsvp',JSON.stringify(data)); }catch(err){}
+    var msg='Hi! This is '+data.name+'. Coming to Aman & Jeeya\'s Reception on 12 Dec 2026 ('+data.count+' guest'+(data.count==='1'?'':'s')+').'
+      +(data.guess?'\nMy guess for first on the dance floor: '+data.guess:'')
+      +(data.mood.length?'\nComing for: '+data.mood.join(', '):'')
+      +(data.wish?'\nMy wish: '+data.wish:'');
+    document.getElementById('waLink').href='https://wa.me/?text='+encodeURIComponent(msg);
+    document.getElementById('thanksName').textContent='Thank you, '+name.split(' ')[0]+'!';
+    this.style.display='none';
+    var th=document.getElementById('thanks'); th.classList.add('show');
+    th.scrollIntoView({behavior:'smooth',block:'center'});
+    confetti();
+  });
+})();
+</script>
+</body>
+</html>
