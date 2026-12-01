@@ -1,0 +1,6 @@
+# Serve the invite (kept in Aarav-weds-meera/) at the site root,
+# so aarav-weds-meera.adsplayy.in opens it directly.
+DirectoryIndex index.html
+RewriteEngine On
+RewriteCond %{REQUEST_URI} !^/Aarav-weds-meera/
+RewriteRule ^(.*)$ /Aarav-weds-meera/$1 [L]
